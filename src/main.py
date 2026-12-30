@@ -1,6 +1,6 @@
 import os, time, json, logging
 from contextlib import contextmanager
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import psycopg2
 from psycopg2.pool import SimpleConnectionPool
