@@ -17,7 +17,7 @@ DSN = os.environ.get(
 )
 VERSION = os.getenv("APP_VERSION", "dev")
 
-app = FastAPI(title="TaskFlow", description="A small task list API", version=VERSION)
+app = FastAPI(title="TaskFlow", description="A tiny task list API", version=VERSION)
 pool: SimpleConnectionPool | None = None
 
 
