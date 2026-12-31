@@ -1,7 +1,7 @@
 import os, time, json, logging
 from contextlib import contextmanager
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import psycopg2
 from psycopg2.pool import SimpleConnectionPool
 
@@ -19,7 +19,7 @@ pool: SimpleConnectionPool | None = None
 
 
 class Task(BaseModel):
-    title: str
+    title: str = Field(min_length=1)
     done: bool = False
 
 
