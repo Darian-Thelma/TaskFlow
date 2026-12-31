@@ -2,6 +2,7 @@ import os
 import time
 import json
 import logging
+import redis
 from contextlib import contextmanager
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -100,3 +101,12 @@ def create_task(task: Task):
         )
         task_id = cur.fetchone()[0]
     return {"id": task_id, **task.model_dump()}
+
+
+rq = redis.Redis.from_url(os.getenv("REDIS_URL", "redis://localhost:6379/0"))
+
+
+@app.post("/tasks/{task_id}/complete", status_code=202)
+def complete_task(task_id: int):
+    rq.rpush("tasks:complete", json.dumps({"id": task_id}))
+    return {"status": "queued", "id": task_id}
