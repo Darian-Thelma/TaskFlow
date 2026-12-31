@@ -14,7 +14,7 @@ DSN = os.environ.get("DATABASE_URL",
                      "postgresql://taskflow:taskflow@localhost:5432/taskflow")
 VERSION = os.getenv("APP_VERSION", "dev")
 
-app = FastAPI(title="TaskFlow", version=VERSION)
+app = FastAPI(title="TaskFlow", description="A small task list API", version=VERSION)
 pool: SimpleConnectionPool | None = None
 
 
