@@ -1,0 +1,48 @@
+=== upgrade taskflow-worker
+node/taskflow-worker cordoned
+evicting pod kube-system/metrics-server-79cbdf957d-8xz8k
+evicting pod default/taskflow-d7c6f7944-vrvfh
+evicting pod default/taskflow-worker-675897c8bb-6jn9q
+evicting pod default/taskflow-worker-675897c8bb-kxzlp
+evicting pod default/redis-5c6b6cb9d5-n5vjx
+pod/metrics-server-79cbdf957d-8xz8k evicted
+pod/redis-5c6b6cb9d5-n5vjx evicted
+pod/taskflow-worker-675897c8bb-kxzlp evicted
+pod/taskflow-worker-675897c8bb-6jn9q evicted
+pod/taskflow-d7c6f7944-vrvfh evicted
+node/taskflow-worker drained
+taskflow   2/3   3     2     22h
+node/taskflow-worker uncordoned
+=== upgrade taskflow-worker2
+node/taskflow-worker2 cordoned
+evicting pod monitoring/prometheus-adapter-7ccd97b765-xzxnc
+evicting pod default/redis-5c6b6cb9d5-dnq7w
+evicting pod default/taskflow-d7c6f7944-8w7th
+evicting pod default/taskflow-d7c6f7944-j8w82
+evicting pod default/taskflow-d7c6f7944-m4jtp
+evicting pod default/taskflow-worker-675897c8bb-r229t
+evicting pod default/taskflow-worker-675897c8bb-rjmdj
+evicting pod kube-system/metrics-server-79cbdf957d-jd5kf
+error when evicting pods/"taskflow-d7c6f7944-j8w82" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"taskflow-d7c6f7944-8w7th" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/taskflow-worker-675897c8bb-r229t evicted
+pod/taskflow-worker-675897c8bb-rjmdj evicted
+pod/redis-5c6b6cb9d5-dnq7w evicted
+pod/metrics-server-79cbdf957d-jd5kf evicted
+evicting pod default/taskflow-d7c6f7944-j8w82
+error when evicting pods/"taskflow-d7c6f7944-j8w82" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod default/taskflow-d7c6f7944-8w7th
+error when evicting pods/"taskflow-d7c6f7944-8w7th" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/taskflow-d7c6f7944-m4jtp evicted
+evicting pod default/taskflow-d7c6f7944-j8w82
+evicting pod default/taskflow-d7c6f7944-8w7th
+error when evicting pods/"taskflow-d7c6f7944-8w7th" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod default/taskflow-d7c6f7944-8w7th
+pod/taskflow-d7c6f7944-j8w82 evicted
+pod/taskflow-d7c6f7944-8w7th evicted
+pod/prometheus-adapter-7ccd97b765-xzxnc evicted
+node/taskflow-worker2 drained
+taskflow   5/5   5     5     22h
+node/taskflow-worker2 uncordoned
+    http_req_failed................: 0.00%  0 out of 16915
+    http_reqs......................: 16915  93.922261/s
