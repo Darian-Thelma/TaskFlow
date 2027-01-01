@@ -7,6 +7,9 @@ from contextlib import contextmanager
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 from psycopg2.pool import SimpleConnectionPool
+from starlette.middleware.base import BaseHTTPMiddleware
+
+from src.telemetry import metrics_app, metrics_middleware
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO").upper(), format="%(message)s"
@@ -19,6 +22,8 @@ DSN = os.environ.get(
 VERSION = os.getenv("APP_VERSION", "dev")
 
 app = FastAPI(title="TaskFlow", description="A small task list API", version=VERSION)
+app.add_middleware(BaseHTTPMiddleware, dispatch=metrics_middleware)
+app.mount("/metrics", metrics_app)
 pool: SimpleConnectionPool | None = None
 
 

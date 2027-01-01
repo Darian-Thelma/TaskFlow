@@ -1,0 +1,40 @@
+=== processor use
+horizontalpodautoscaler.autoscaling "taskflow" deleted from default namespace
+deployment.apps/taskflow scaled
+horizontalpodautoscaler.autoscaling/taskflow created
+0s taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     45s
+10s taskflow   Deployment/taskflow   cpu: 5%/70%   3     12    3     56s
+20s taskflow   Deployment/taskflow   cpu: 24%/70%   3     12    3     66s
+30s taskflow   Deployment/taskflow   cpu: 847%/70%   3     12    3     77s
+40s taskflow   Deployment/taskflow   cpu: 847%/70%   3     12    3     87s
+50s taskflow   Deployment/taskflow   cpu: 1063%/70%   3     12    3     97s
+60s taskflow   Deployment/taskflow   cpu: 1053%/70%   3     12    7     109s
+70s taskflow   Deployment/taskflow   cpu: 1053%/70%   3     12    7     2m
+80s taskflow   Deployment/taskflow   cpu: 677%/70%   3     12    12    2m11s
+90s taskflow   Deployment/taskflow   cpu: 211%/70%   3     12    12    2m21s
+100s taskflow   Deployment/taskflow   cpu: 237%/70%   3     12    12    2m31s
+110s taskflow   Deployment/taskflow   cpu: 237%/70%   3     12    12    2m42s
+120s taskflow   Deployment/taskflow   cpu: 319%/70%   3     12    12    2m52s
+    http_req_duration..............: avg=150.65ms min=1.05ms med=36.25ms max=9.03s p(90)=417.98ms p(95)=572.55ms
+    http_req_failed................: 0.52%  250 out of 47593
+    http_reqs......................: 47593  396.019545/s
+=== requests per second
+horizontalpodautoscaler.autoscaling "taskflow" deleted from default namespace
+deployment.apps/taskflow scaled
+horizontalpodautoscaler.autoscaling/taskflow created
+0s taskflow   Deployment/taskflow   506m/50   3     12    3     46s
+10s taskflow   Deployment/taskflow   493m/50   3     12    3     56s
+20s taskflow   Deployment/taskflow   66693m/50   3     12    3     66s
+30s taskflow   Deployment/taskflow   121963m/50   3     12    3     77s
+40s taskflow   Deployment/taskflow   121963m/50   3     12    3     87s
+50s taskflow   Deployment/taskflow   90422m/50   3     12    5     98s
+60s taskflow   Deployment/taskflow   73623m/50   3     12    5     108s
+70s taskflow   Deployment/taskflow   73623m/50   3     12    5     118s
+80s taskflow   Deployment/taskflow   96520m/50   3     12    5     2m9s
+90s taskflow   Deployment/taskflow   77469m/50   3     12    8     2m19s
+100s taskflow   Deployment/taskflow   77469m/50   3     12    8     2m29s
+110s taskflow   Deployment/taskflow   55904m/50   3     12    8     2m40s
+120s taskflow   Deployment/taskflow   63808m/50   3     12    8     2m50s
+    http_req_duration..............: avg=144.09ms min=2.2ms  med=46.47ms max=6.2s p(90)=393.22ms p(95)=481.07ms
+    http_req_failed................: 0.34%  170 out of 49798
+    http_reqs......................: 49798  414.385869/s
