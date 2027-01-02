@@ -1,4 +1,4 @@
-image: { digest: "sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65" }
+image: { digest: "sha256:32ebc84b3f540fbb2226cd009a56b0542e740f30618521e6ffcc4d41937b2114" }
 replicaCount: 2
 autoscaling: { enabled: false }
 podDisruptionBudget: { enabled: true, minAvailable: 1 }
