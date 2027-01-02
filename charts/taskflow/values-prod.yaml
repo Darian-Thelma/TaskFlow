@@ -1,0 +1,4 @@
+image: { digest: "sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65" }
+autoscaling: { enabled: true, minReplicas: 4, maxReplicas: 20, targetCPU: 65 }
+env: { logLevel: info }
+ingress: { host: taskflow.example.com, tls: { enabled: true } }

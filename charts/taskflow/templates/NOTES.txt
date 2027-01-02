@@ -1,0 +1,5 @@
+TaskFlow is installed as {{ .Release.Name }} in the namespace {{ .Release.Namespace }}.
+
+Check that it works:
+
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }} --logs

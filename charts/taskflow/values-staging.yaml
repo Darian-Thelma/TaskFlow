@@ -1,0 +1,5 @@
+image: { digest: "sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65" }
+replicaCount: 2
+autoscaling: { enabled: false }
+podDisruptionBudget: { enabled: true, minAvailable: 1 }
+ingress: { host: taskflow.staging.localtest.me }

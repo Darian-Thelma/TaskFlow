@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: taskflow }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: taskflow } }
+  template:
+    metadata: { labels: { app: taskflow } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001 }
+      containers:
+        - name: api
+          image: ghcr.io/darian-thelma/taskflow
+          ports: [{ containerPort: 8000, name: http }]
+          env:
+            - { name: LOG_LEVEL, value: info }
+            - { name: REDIS_URL, value: "redis://redis:6379/0" }
+            - name: DATABASE_URL
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)
+          envFrom: [{ secretRef: { name: db-credentials } }]
+          readinessProbe: { httpGet: { path: /readyz, port: http } }
+          livenessProbe: { httpGet: { path: /healthz, port: http } }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
