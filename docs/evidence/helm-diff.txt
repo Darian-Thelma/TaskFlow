@@ -1,0 +1,21 @@
+dev, taskflow-dev, Deployment (apps) has changed:
+...
+          - name: api
+-           image: ghcr.io/darian-thelma/taskflow@sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65
++           image: ghcr.io/darian-thelma/taskflow@sha256:32ebc84b3f540fbb2226cd009a56b0542e740f30618521e6ffcc4d41937b2114
+            imagePullPolicy: IfNotPresent
+...
+staging, taskflow-staging, Deployment (apps) has changed:
+...
+          - name: api
+-           image: ghcr.io/darian-thelma/taskflow@sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65
++           image: ghcr.io/darian-thelma/taskflow@sha256:32ebc84b3f540fbb2226cd009a56b0542e740f30618521e6ffcc4d41937b2114
+            imagePullPolicy: IfNotPresent
+...
+prod, taskflow-prod, Deployment (apps) has changed:
+...
+          - name: api
+-           image: ghcr.io/darian-thelma/taskflow@sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65
++           image: ghcr.io/darian-thelma/taskflow@sha256:32ebc84b3f540fbb2226cd009a56b0542e740f30618521e6ffcc4d41937b2114
+            imagePullPolicy: IfNotPresent
+...
