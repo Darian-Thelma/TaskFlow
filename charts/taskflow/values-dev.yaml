@@ -1,0 +1,7 @@
+image: { digest: "sha256:d5fd481b4936bc5f41245d3add9657413bebd2a30d0241391e701f44f8b34e65" }
+replicaCount: 1
+autoscaling: { enabled: false }
+podDisruptionBudget: { enabled: false }
+env: { logLevel: debug }
+resources: { requests: { cpu: 50m, memory: 96Mi }, limits: { memory: 192Mi } }
+ingress: { host: taskflow.dev.localtest.me }

@@ -80,3 +80,44 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: true
       - run: echo "Published digest ${{ steps.push.outputs.digest }}" >> $GITHUB_STEP_SUMMARY
+
+  promote-dev:
+    name: promote to dev
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Record the digest for promotion
+        run: |
+          yq -i '.image.digest = "${{ needs.build.outputs.digest }}"' charts/taskflow/values-dev.yaml
+          grep digest charts/taskflow/values-dev.yaml
+          echo "Promoting ${{ needs.build.outputs.digest }}" >> $GITHUB_STEP_SUMMARY
+
+  chart:
+    name: chart quality
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+        with: { version: v3.22.1 }
+      - name: Install kubeconform and kube-score
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | sudo tar -xz -C /usr/local/bin kubeconform
+          curl -fsSL https://github.com/zegl/kube-score/releases/download/v1.20.0/kube-score_1.20.0_linux_amd64.tar.gz | sudo tar -xz -C /usr/local/bin kube-score
+      - run: bash scripts/check-chart.sh
+
+  chart-diff:
+    name: chart diff
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { fetch-depth: 0 }
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+        with: { version: v3.22.1 }
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+      - run: helm plugin install https://github.com/databus23/helm-diff --version v3.15.16
+      - run: bash scripts/diff-chart.sh
